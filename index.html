@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Главные конверсии · NAK</title>
+<script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js": "vendor/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js": "vendor/react-dom.production.min.js"};</script>
+<script src="vendor/dc-runtime.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic-ext.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-greek.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic-ext.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-greek.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic-ext.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-greek.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic-ext.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-cyrillic.woff2") format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-greek.woff2") format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-vietnamese.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin-ext.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/fonts/ibm-plex-sans-latin.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+
+<style>body{margin:0;background:#f6f7f6;font-family:'IBM Plex Sans',Arial,sans-serif;color:#12262b}a{color:#2b6e6b}a:hover{color:#12262b}button{font-family:inherit}</style>
+</helmet>
+<div style="max-width:1440px;margin:0 auto;padding:18px 24px 40px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px">
+    <div style="display:flex;align-items:center;gap:18px">
+      <img src="assets/logo-nak.png" alt="NAK" style="height:24px;width:auto;display:block">
+      <div style="width:1px;height:28px;background:#c9d3d1"></div>
+      <div style="display:flex;flex-direction:column;gap:1px">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2b6e6b">Главные конверсии · янв–сен</div>
+        <h1 style="margin:0;font-size:22px;line-height:1.2;font-weight:700">{{ title }}</h1>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#4a5d61;display:flex;align-items:center;gap:8px"><span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:{{ ownerColor }};padding:3px 8px;border-radius:4px">{{ owner }}</span>{{ formula }}</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;flex-wrap:wrap;gap:3px;background:#e4e9e8;padding:3px;border-radius:8px;align-self:flex-start">
+      <sc-for list="{{ metricOpts }}" as="o" hint-placeholder-count="5">
+        <button sc-camel-on-click="{{ o.on }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:3px;background:#e4e9e8;padding:3px;border-radius:8px;align-self:flex-start">
+      <sc-for list="{{ chanOpts }}" as="o" hint-placeholder-count="4">
+        <button sc-camel-on-click="{{ o.on }}" style="border:0;cursor:pointer;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;background:{{ o.bg }};color:{{ o.fg }}">
+          <span style="width:9px;height:9px;border-radius:2px;background:{{ o.dot }};box-shadow:{{ o.ring }}"></span>{{ o.label }}
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:stretch">
+    <div style="flex:1 1 680px;min-width:0;background:#fff;border-radius:12px;border:1px solid #e1e6e5;padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px 28px">
+        <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5d61"><span style="width:9px;height:9px;border-radius:2px;background:{{ k.color }}"></span>{{ k.label }}</div>
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <span style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums">{{ k.avg }}</span>
+              <span style="font-size:13px;font-weight:600;color:#4a5d61;font-variant-numeric:tabular-nums">{{ k.count }}</span>
+            </div>
+            <div style="font-size:11px;color:#6b7c80;white-space:nowrap">янв–сен · мин {{ k.min }} · макс {{ k.max }}</div>
+            <div style="font-size:12px;font-weight:600;white-space:nowrap;color:{{ k.trendColor }}">{{ k.trend }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="overflow-x:auto;overflow-y:hidden">
+        <div style="min-width:{{ chartMin }};display:flex;flex-direction:column">
+          <div style="display:flex;height:270px;align-items:stretch;gap:6px;border-bottom:1px solid #12262b;position:relative">
+            {{ trend }}
+            <sc-for list="{{ cols }}" as="c" hint-placeholder-count="9">
+              <div sc-camel-on-click="{{ c.on }}" style="flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:0 4px;cursor:pointer;border-radius:6px 6px 0 0;background:{{ c.bg }};outline:{{ c.outline }};outline-offset:-2px">
+                <sc-for list="{{ c.bars }}" as="b" hint-placeholder-count="1">
+                  <div style="flex:1;min-width:{{ b.minW }};max-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px">
+                    <div style="position:relative;z-index:2;padding:0 3px;border-radius:3px;background:{{ c.bg }};font-size:{{ b.fs }};font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap">{{ b.label }}</div>
+                    <div style="position:relative;z-index:2;padding:0 3px;border-radius:3px;background:{{ c.bg }};font-size:10px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;color:#6b7c80;display:{{ b.outDisplay }}">{{ b.count }}</div>
+                    <div style="width:100%;height:{{ b.h }};background:{{ b.color }};border-radius:3px 3px 0 0;transition:height .35s ease;display:flex;justify-content:center;padding-top:5px;box-sizing:border-box;overflow:hidden">
+                      <span style="position:relative;z-index:2;font-size:11px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 3px;border-radius:3px;background:{{ b.color }};display:{{ b.inDisplay }}">{{ b.count }}</span>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:6px;padding-top:6px">
+            <sc-for list="{{ cols }}" as="c" hint-placeholder-count="9">
+              <div style="flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px">
+                <span style="font-size:13px;font-weight:600">{{ c.name }}</span>
+                <span style="font-size:11px;color:#6b7c80;font-variant-numeric:tabular-nums">{{ c.base }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1 1 300px;max-width:100%;background:#12262b;color:#fff;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <div style="font-size:16px;font-weight:600">Воронка: {{ detailName }}</div>
+        <div style="font-size:11px;color:#9fb8b5">клик по месяцу</div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;font-size:10px;color:#9fb8b5;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #2b4247;padding-bottom:4px">
+        <span style="min-width:48px;text-align:right">кол-во</span><span style="min-width:50px;text-align:right">от лидов</span><span style="min-width:58px;text-align:right">от этапа</span>
+      </div>
+      <sc-for list="{{ detail }}" as="r" hint-placeholder-count="12">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums;padding:{{ r.pad }};border-top:{{ r.bt }}">
+          <span style="font-size:{{ r.fs }};font-weight:{{ r.fw }};color:{{ r.nc }};padding-left:{{ r.indent }}">{{ r.name }}</span>
+          <span style="display:flex;gap:10px;align-items:baseline">
+            <span style="font-size:13px;color:#dbe7e5;min-width:48px;text-align:right">{{ r.val }}</span>
+            <span style="font-size:14px;font-weight:700;color:#7fd1c4;min-width:50px;text-align:right">{{ r.pct }}</span>
+            <span style="font-size:12px;color:#f0c27a;min-width:58px;text-align:right">{{ r.step }}</span>
+          </span>
+        </div>
+      </sc-for>
+      <div style="font-size:11px;line-height:1.4;color:#9fb8b5;margin-top:auto;padding-top:6px">«От этапа»: офис — от офлайн назн.; онлайн — от онлайн назн.; договоры — от всех встреч факт (с пешеходами).</div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:#6b7c80;line-height:1.5">Над столбцом — %, на столбце — количество. Пунктир — линия тренда (линейная, янв–сен), в карточках — наклон в п.п. за месяц. Среднее янв–сен = сумма за 9 мес. / база за 9 мес. * Апрель: договоры 130 — с пометкой в исходных данных.</div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 24px">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2b6e6b">Структура встреч · доли по месяцам</div>
+        <h2 style="margin:0;font-size:20px;line-height:1.2;font-weight:700">{{ sTitle }}</h2>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:3px;background:#e4e9e8;padding:3px;border-radius:8px">
+        <sc-for list="{{ sOpts }}" as="o" hint-placeholder-count="3">
+          <button sc-camel-on-click="{{ o.on }}" style="border:0;cursor:pointer;padding:7px 12px;border-radius:6px;font-size:13px;font-weight:500;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:12px;border:1px solid #e1e6e5;padding:14px 16px 12px;display:flex;flex-wrap:wrap;gap:16px 24px">
+      <div style="flex:0 1 220px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+        <sc-for list="{{ skpis }}" as="k" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5d61"><span style="width:9px;height:9px;border-radius:2px;background:{{ k.color }}"></span>{{ k.label }}</div>
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <span style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums">{{ k.avg }}</span>
+              <span style="font-size:12px;font-weight:600;color:#4a5d61;font-variant-numeric:tabular-nums">{{ k.count }}</span>
+            </div>
+            <div style="font-size:11px;color:#6b7c80;white-space:nowrap">мин {{ k.min }} · макс {{ k.max }}</div>
+            <div style="font-size:12px;font-weight:600;white-space:nowrap;color:{{ k.trendColor }}">{{ k.trend }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="flex:1 1 560px;min-width:0;overflow-x:auto;overflow-y:hidden">
+        <div style="min-width:560px;display:flex;flex-direction:column">
+          <div style="display:flex;height:230px;align-items:stretch;gap:6px;border-bottom:1px solid #12262b;position:relative">
+            {{ strend }}
+            <sc-for list="{{ scols }}" as="c" hint-placeholder-count="9">
+              <div style="flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;padding:0 4px">
+                <div style="width:100%;max-width:76px;height:100%;display:flex;flex-direction:column-reverse;border-radius:3px 3px 0 0;overflow:hidden">
+                  <sc-for list="{{ c.segs }}" as="s" hint-placeholder-count="2">
+                    <div style="height:{{ s.h }};flex:none;background:{{ s.color }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-sizing:border-box;overflow:hidden;color:#fff;font-variant-numeric:tabular-nums;transition:height .35s ease">
+                      <span style="position:relative;z-index:2;font-size:12px;font-weight:700;white-space:nowrap;padding:0 3px;border-radius:3px;background:{{ s.color }};display:{{ s.pctDisplay }}">{{ s.pct }}</span>
+                      <span style="position:relative;z-index:2;font-size:11px;font-weight:500;white-space:nowrap;padding:0 3px;border-radius:3px;background:{{ s.color }};display:{{ s.cntDisplay }}">{{ s.count }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;gap:6px;padding-top:6px">
+            <sc-for list="{{ scols }}" as="c" hint-placeholder-count="9">
+              <div style="flex:1;min-width:0;text-align:center;display:flex;flex-direction:column;gap:1px">
+                <span style="font-size:13px;font-weight:600">{{ c.name }}</span>
+                <span style="font-size:11px;color:#6b7c80;font-variant-numeric:tabular-nums">{{ c.base }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:20px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2b6e6b">Зоны ответственности</div>
+      <h2 style="margin:0;font-size:20px;line-height:1.2;font-weight:700">Кто за какой этап отвечает и что делать</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+      <div style="background:#fff;border:1px solid #e1e6e5;border-top:4px solid oklch(0.55 0.1 300);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:700">Маркетинг</div><div style="font-size:12px;color:#6b7c80">Качество и объём лидов</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Уникальные / общие лиды</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">84,4%</span><span style="font-size:12px;color:#4a5d61">54 424 из 64 470</span></div><div style="font-size:11px;color:#6b7c80">15,6% — дубли</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Лид → Назначено (индикатор качества лида)</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">39,6%</span><span style="font-size:12px;color:#4a5d61">сен 45,7%</span></div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Лид → Договор (сквозная)</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">1,58%</span><span style="font-size:12px;color:#4a5d61">сен 2,53%</span></div></div>
+        <div style="font-size:13px;line-height:1.5;color:#12262b;background:#f1f4f3;border-radius:6px;padding:10px 12px;margin-top:auto"><b>Задача:</b> считать конверсию в назначение и договор по каждому рекламному источнику, отключать источники с низким качеством.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e1e6e5;border-top:4px solid oklch(0.62 0.12 65);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:700">Контакт-центр</div><div style="font-size:12px;color:#6b7c80">Лид → назначение, доходимость</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Лид → Назначено</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">39,6%</span><span style="font-size:12px;color:#4a5d61">21 543 назн.</span></div><div style="font-size:11px;color:#6b7c80">янв 25,5% → сен 45,7% ↑</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Офлайн назначено → пришли в офис</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700;color:#b4543a">17,0%</span><span style="font-size:12px;color:#4a5d61">2 591 из 15 287</span></div><div style="font-size:11px;color:#6b7c80">сен 18,9% · не пришли 1 983</div></div>
+        <div style="font-size:13px;line-height:1.5;color:#12262b;background:#f1f4f3;border-radius:6px;padding:10px 12px;margin-top:auto"><b>Задача:</b> поднять доходимость — подтверждение за день и за 2 часа, перенос вместо отмены. 19% → 25% = ~150 встреч в месяц.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e1e6e5;border-top:4px solid #2b6e6b;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:700">Отдел продаж</div><div style="font-size:12px;color:#6b7c80">Встреча факт → договор</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Встреча факт → Договор (с пешеходами)</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">7,0%</span><span style="font-size:12px;color:#4a5d61">858 из 12 296</span></div><div style="font-size:11px;color:#6b7c80">мин 5,0% (май) · сен 9,8% · макс 13,3% (фев)</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Доля квартир в договорах</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">42,8%</span><span style="font-size:12px;color:#4a5d61">367 из 858</span></div><div style="font-size:11px;color:#6b7c80">сен 51,5%</div></div>
+        <div style="font-size:13px;line-height:1.5;color:#12262b;background:#f1f4f3;border-radius:6px;padding:10px 12px;margin-top:auto"><b>Задача:</b> держать уровень сентября (9–10%). Разобрать конверсию по менеджерам и по типу встречи — онлайн-месяцы закрываются хуже.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e1e6e5;border-top:4px solid oklch(0.55 0.08 250);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:700">PR</div><div style="font-size:12px;color:#6b7c80">Пешеходы — прямые визиты в офис</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Пешеходы в офлайн-визитах</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700">58,6%</span><span style="font-size:12px;color:#4a5d61">3 672 из 6 263</span></div><div style="font-size:11px;color:#6b7c80">приходят сами чаще, чем по записи КЦ</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Пешеходы в сентябре</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700;color:#2b6e6b">734</span><span style="font-size:12px;color:#4a5d61">+83% к августу</span></div><div style="font-size:11px;color:#6b7c80">44% всех встреч факт</div></div>
+        <div style="font-size:13px;line-height:1.5;color:#12262b;background:#f1f4f3;border-radius:6px;padding:10px 12px;margin-top:auto"><b>Задача:</b> спрашивать у пешеходов источник (наружка, соцсети, мероприятия) — так будет видно, какая PR-активность работает.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e1e6e5;border-top:4px solid #12262b;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:700">CRM и аналитика</div><div style="font-size:12px;color:#6b7c80">Достоверность данных</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Онлайн назначено → онлайн факт</div><div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:22px;font-weight:700;color:#b4543a">96,4%</span><span style="font-size:12px;color:#4a5d61">в апреле 100%</span></div><div style="font-size:11px;color:#6b7c80">похоже на автоотметку факта</div></div>
+        <div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:12px;color:#4a5d61">Договоры по каналам</div><div style="font-size:15px;font-weight:600">нет разбивки</div><div style="font-size:11px;color:#6b7c80">не видно, кто продаёт: КЦ, онлайн или пешеходы</div></div>
+        <div style="font-size:13px;line-height:1.5;color:#12262b;background:#f1f4f3;border-radius:6px;padding:10px 12px;margin-top:auto"><b>Задача:</b> отмечать онлайн-факт вручную, у договора указывать канал и источник.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid #e1e6e5;border-radius:12px;padding:24px 28px;display:flex;flex-direction:column;gap:20px;margin-top:20px">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2b6e6b">Итоги</div>
+      <h2 style="margin:0;font-size:24px;line-height:1.25;font-weight:700;text-wrap:pretty">Из 100 уникальных лидов: 40 назначены, 23 дошли до встречи, 1,6 купили</h2>
+      
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:14px;font-weight:700;padding-bottom:6px;border-bottom:2px solid #2b6e6b">Что растёт</div>
+        <div style="font-size:13px;line-height:1.5;color:#4a5d61"><b style="color:#12262b">Назначение:</b> 25,5% в январе → 45–46% в авг–сен.</div>
+        <div style="font-size:13px;line-height:1.5;color:#4a5d61"><b style="color:#12262b">Сентябрь — лучший месяц:</b> 163 договора, 2,53% от лидов, 9,8% от встреч. Совпало с пиком пешеходов (734).</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:14px;font-weight:700;padding-bottom:6px;border-bottom:2px solid #b4543a">Где теряем</div>
+        <div style="font-size:13px;line-height:1.5;color:#4a5d61"><b style="color:#12262b">Доходимость офлайн:</b> 83% назначенных не приходят. В сентябре — 1 983 человека.</div>
+        <div style="font-size:13px;line-height:1.5;color:#4a5d61"><b style="color:#12262b">Закрытие нестабильно:</b> 5,0–13,3% по месяцам; в онлайн-месяцы (апр–июл, доля онлайн 37–46%) — 5%.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:14px;font-weight:700;padding-bottom:6px;border-bottom:2px solid #12262b">Главный приоритет</div>
+        <div style="font-size:13px;line-height:1.5;color:#4a5d61">Доходимость в офис (КЦ) и учёт источника пешеходов (PR). Офлайн-встречи и сентябрьский рост пешеходов дали лучший результат по договорам — эту модель стоит масштабировать.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;defaultMetric&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;assign&quot;,&quot;show&quot;,&quot;fact&quot;,&quot;close&quot;,&quot;deal&quot;],&quot;default&quot;:&quot;assign&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { metric: this.props.defaultMetric ?? 'assign', opt: 'all', sel: 8, smetric: 'factMix' };
+  D = {
+    m: ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен'],
+    leads: [3715,4539,6579,7521,8977,5869,4858,5919,6447],
+    as: [947,1656,2524,3555,3134,2018,2065,2699,2945],
+    asOff: [817,1437,2163,1904,1916,1276,1120,2210,2444],
+    asOn: [130,219,361,1651,1218,742,945,489,501],
+    fact: [567,789,1178,2375,2016,1115,1384,1214,1658],
+    office: [177,250,441,232,405,121,145,359,461],
+    factOn: [121,208,344,1651,1201,703,888,454,463],
+    walk: [269,331,393,492,410,291,351,401,734],
+    deals: [41,105,101,130,100,56,71,91,163],
+    flats: [24,27,25,39,57,27,33,51,84],
+  };
+  C = { off: '#2b6e6b', on: 'oklch(0.62 0.12 65)', all: '#12262b', walk: 'oklch(0.55 0.08 250)' };
+  OWN = { kc: ['Контакт-центр', 'oklch(0.62 0.12 65)'], op: ['Отдел продаж', '#2b6e6b'], mk: ['Маркетинг', 'oklch(0.55 0.1 300)'] };
+  S(num, den, label, c) { return { num, den, label, color: this.C[c] }; }
+  tri(n, a, base) {
+    const opts = [['off','Офлайн'],['on','Онлайн'],['all','Вместе']].map(([k, l], i) => ({ k, label: l, dot: this.C[k], series: [this.S(n[i], base[i], a[i], k)] }));
+    opts.push({ k: 'cmp', label: 'Сравнить все', series: opts.flatMap(x => x.series) });
+    return opts;
+  }
+  duo(den, a) {
+    const S = this.S.bind(this);
+    return [{ k: 'all', label: 'Договоры всего', dot: this.C.all, series: [S('deals', den, a[0], 'all')] }, { k: 'flats', label: 'Квартиры', dot: this.C.on, series: [S('flats', den, a[1], 'on')] }, { k: 'cmp', label: 'Сравнить', series: [S('deals', den, a[0], 'all'), S('flats', den, a[1], 'on')] }];
+  }
+  get metrics() {
+    return {
+      assign: { label: 'Лид → Назначено', title: 'Сколько уникальных лидов назначено', owner: 'kc', opts: this.tri(['asOff','asOn','as'], ['Офлайн назначено','Онлайн назначено','Назначено всего'], ['leads','leads','leads']) },
+      show: { label: 'Назначено → Факт', title: 'Сколько назначенных пришли на встречу', owner: 'kc', opts: this.tri(['office','factOn','showAll'], ['Офис / офлайн назн.','Онлайн факт / онлайн назн.','(Офис + онлайн) / назначено'], ['asOff','asOn','as']) },
+      fact: { label: 'Лид → Встреча факт', title: 'Сколько уникальных лидов дошли до встречи', owner: 'kc', opts: this.tri(['office','factOn','fact'], ['Офис (от КЦ)','Онлайн факт','Встречи факт (с пешеходами)'], ['leads','leads','leads']) },
+      close: { label: 'Встреча факт → Договор', title: 'Сколько прошедших встречу купили', owner: 'op', opts: this.duo('fact', ['Договоры / встречи факт','Квартиры / встречи факт']) },
+      deal: { label: 'Лид → Договор', title: 'Сколько уникальных лидов купили', owner: 'mk', opts: this.duo('leads', ['Договоры / лиды','Квартиры / лиды']) },
+    };
+  }
+  get smetrics() {
+    const S = this.S.bind(this);
+    return {
+      factMix: { label: 'Встречи факт: КЦ / онлайн / пешеходы', title: 'Из чего состоят встречи факт', base: 'fact', baseName: 'встреч', series: [S('office','fact','Офис (от КЦ)','off'), S('factOn','fact','Онлайн','on'), S('walk','fact','Пешеходы (PR)','walk')] },
+      offVisit: { label: 'Визиты в офис: КЦ / пешеходы', title: 'Кто приходит в офис: по записи КЦ или сам', base: 'offVisit', baseName: 'визитов', series: [S('office','offVisit','От КЦ (по записи)','off'), S('walk','offVisit','Пешеходы сами (PR)','walk')] },
+      asMix: { label: 'Доля онлайн в назначениях', title: 'Доля онлайн в назначенных встречах', base: 'as', baseName: 'назн.', series: [S('asOff','as','Офлайн назначено','off'), S('asOn','as','Онлайн назначено','on')] },
+    };
+  }
+  A(k) { const D = this.D; if (k === 'showAll') return D.office.map((v, i) => v + D.factOn[i]); if (k === 'offVisit') return D.office.map((v, i) => v + D.walk[i]); return D[k]; }
+  sum(k) { return this.A(k).reduce((a, b) => a + b, 0); }
+  pct(x) { return (x * 100).toFixed(x < 0.1 ? 2 : 1).replace('.', ',') + '%'; }
+  num(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009'); }
+  v(s, i) { const d = this.A(s.den)[i]; return d ? this.A(s.num)[i] / d : 0; }
+  reg(y) { const n = y.length, mx = (n - 1) / 2, my = y.reduce((a, b) => a + b, 0) / n; let sxy = 0, sxx = 0; y.forEach((v, i) => { sxy += (i - mx) * (v - my); sxx += (i - mx) ** 2; }); const b = sxy / sxx; return { a: my - b * mx, b }; }
+  kpi(s, neutral) {
+    const arr = this.D.m.map((_, i) => this.v(s, i)), nn = this.sum(s.num), dd = this.sum(s.den), b = this.reg(arr).b * 100;
+    const up = b >= 0, t = Math.abs(b) < 0.01 ? '→ тренд ровный' : (up ? '↗ тренд +' : '↘ тренд −') + Math.abs(b).toFixed(2).replace('.', ',') + ' п.п./мес';
+    return { label: s.label, color: s.color, avg: this.pct(nn / dd), count: this.num(nn) + ' из ' + this.num(dd), min: this.pct(Math.min(...arr)), max: this.pct(Math.max(...arr)), trend: t, trendColor: neutral ? '#4a5d61' : (up ? '#2b6e6b' : '#b4543a') };
+  }
+  trendSvg(lines) {
+    const h = React.createElement, N = 9, x = i => (i + 0.5) / N * 100;
+    return h('svg', { viewBox: '0 0 100 100', preserveAspectRatio: 'none', style: { position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible', zIndex: 1 } },
+      lines.flatMap((l, j) => [
+        h('line', { key: j + 'w', x1: x(0), x2: x(N - 1), y1: l.y0, y2: l.y1, stroke: '#fff', strokeWidth: 4, strokeLinecap: 'round', vectorEffect: 'non-scaling-stroke', opacity: 0.7 }),
+        h('line', { key: j + 'c', x1: x(0), x2: x(N - 1), y1: l.y0, y2: l.y1, stroke: l.color, strokeWidth: 2.5, strokeDasharray: '7 4', strokeLinecap: 'round', vectorEffect: 'non-scaling-stroke' }),
+      ]));
+  }
+  btn(on, label, click, dot) { return { label, on: click, dot: dot || 'transparent', ring: on && dot ? '0 0 0 1.5px #fff' : 'none', bg: on ? '#12262b' : 'transparent', fg: on ? '#fff' : '#12262b' }; }
+  renderVals() {
+    const { metric, sel, smetric } = this.state, D = this.D, MS = this.metrics, M = MS[metric];
+    const O = M.opts.find(o => o.k === this.state.opt) || M.opts.find(o => o.k === 'all');
+    const series = O.series, n = series.length;
+    const max = Math.max(...D.m.flatMap((_, i) => series.map(s => this.v(s, i)))) * 1.1 || 1;
+    const PX = 270;
+    const baseK = series[0].den, sameBase = series.every(s => s.den === baseK);
+    const baseName = { leads: 'лидов', as: 'назн.', asOff: 'офл. назн.', asOn: 'онл. назн.', fact: 'встреч' }[baseK];
+    const cols = D.m.map((name, i) => ({
+      name, base: sameBase ? this.num(this.A(baseK)[i]) + ' ' + baseName : '',
+      bg: i === sel ? '#eef3f2' : '#fff', outline: i === sel ? '2px solid #2b6e6b' : 'none', on: () => this.setState({ sel: i }),
+      bars: series.map(s => {
+        const x = this.v(s, i), cnt = this.num(this.A(s.num)[i]), inside = n === 1 && (x / max) * PX * 0.82 > 24;
+        return { h: (x / max * 82) + '%', color: s.color, minW: n > 2 ? '34px' : '0', label: n > 2 ? (x * 100).toFixed(1).replace('.', ',') : this.pct(x), count: cnt, fs: n > 2 ? '11px' : '12px', inDisplay: inside ? 'block' : 'none', outDisplay: inside ? 'none' : 'block' };
+      }),
+    }));
+    const metricOpts = Object.entries(MS).map(([k, m]) => this.btn(k === metric, m.label, () => this.setState({ metric: k })));
+    const grad = ss => 'linear-gradient(90deg,' + ss.map((s, j) => s.color + ' ' + (j * 100 / ss.length) + '% ' + ((j + 1) * 100 / ss.length) + '%').join(',') + ')';
+    const chanOpts = M.opts.map(o => this.btn(o === O, o.label, () => this.setState({ opt: o.k }), o.dot || grad(o.series)));
+    const SM = this.smetrics[smetric], SPX = 230;
+    const scols = D.m.map((name, i) => ({
+      name, base: this.num(this.A(SM.base)[i]) + ' ' + SM.baseName,
+      segs: SM.series.map(s => { const sh = this.v(s, i), px = sh * SPX; return { h: sh * 100 + '%', color: s.color, pct: this.pct(sh), count: this.num(this.A(s.num)[i]), pctDisplay: px > 18 ? 'block' : 'none', cntDisplay: px > 34 ? 'block' : 'none' }; }),
+    }));
+    const sOpts = Object.entries(this.smetrics).map(([k, m]) => this.btn(k === smetric, m.label, () => this.setState({ smetric: k })));
+    const i = sel, L = D.leads[i], P = (a, b) => b ? this.pct(a / b) : '';
+    const R = (name, val, step, lvl) => ({ name, val: this.num(val) + (name === 'Договоры' && val === 130 ? '*' : ''), pct: P(val, L), step: step || '',
+      indent: lvl ? '12px' : '0', fs: lvl ? '13px' : '14px', fw: lvl ? '400' : '600', nc: lvl ? '#b9cbc8' : '#fff', pad: lvl ? '1px 0' : '5px 0 1px', bt: lvl ? 'none' : '1px solid #2b4247' });
+    const detail = [
+      R('Лиды уникальные', L, ''),
+      R('Назначено', D.as[i], P(D.as[i], L)), R('офлайн', D.asOff[i], P(D.asOff[i], L), 1), R('онлайн', D.asOn[i], P(D.asOn[i], L), 1),
+      R('Встречи факт', D.fact[i], ''), R('офис (от КЦ)', D.office[i], P(D.office[i], D.asOff[i]), 1), R('онлайн', D.factOn[i], P(D.factOn[i], D.asOn[i]), 1), R('пешеходы', D.walk[i], '', 1),
+      R('Договоры', D.deals[i], P(D.deals[i], D.fact[i])), R('квартиры', D.flats[i], P(D.flats[i], D.fact[i]), 1),
+    ];
+    const own = this.OWN[M.owner];
+    const trend = this.trendSvg(series.map(s => { const r = this.reg(D.m.map((_, k) => this.v(s, k))), Y = val => 100 - val / max * 82; return { color: s.color === '#12262b' ? '#b4543a' : s.color, y0: Y(r.a), y1: Y(r.a + 8 * r.b) }; }));
+    let cum = D.m.map(() => 0);
+    const strend = this.trendSvg(SM.series.slice(0, -1).map(s => { cum = cum.map((c, k) => c + this.v(s, k)); const r = this.reg(cum); return { color: '#12262b', y0: 100 - r.a * 100, y1: 100 - (r.a + 8 * r.b) * 100 }; }));
+    return {
+      title: M.title, owner: own[0], ownerColor: own[1],
+      formula: series.map(s => s.label).join(' · ') + (n > 2 ? ' (значения в %)' : ''),
+      chartMin: n > 2 ? '1000px' : '620px',
+      trend, strend,
+      metricOpts, chanOpts, kpis: series.map(s => this.kpi(s)), cols, detail,
+      detailName: ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь'][i],
+      sTitle: SM.title, sOpts, scols, skpis: SM.series.map(s => this.kpi(s, true)),
+    };
+  }
+}
+</script>
+
+
+<div id="__claude_design_branding"><style>#__claude_design_branding{position:fixed;right:16px;bottom:16px;z-index:2147483646;display:flex;align-items:center;gap:7px;height:30px;padding:0 5px 0 10px;border-radius:999px;font-family:"Anthropic Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:12.5px;font-weight:400;line-height:1;letter-spacing:normal;text-transform:none;color:#141413;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(31,30,29,.14),0 2px 10px rgba(0,0,0,.09)}
+#__claude_design_branding *{box-sizing:border-box;margin:0}
+#__claude_design_branding a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#__claude_design_branding a:hover span{text-decoration:underline}
+#__claude_design_branding svg{flex:none}
+#__claude_design_branding a svg{color:#D97757}
+#__claude_design_branding button{width:20px;height:20px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:currentColor;opacity:.55;border:0;background:none;cursor:pointer;flex:none;font:inherit;transition:opacity .14s}
+#__claude_design_branding button:hover{opacity:1;background:rgba(127,127,127,.22)}
+@media print{#__claude_design_branding{display:none}}</style><a href="https://claude.com/product/design" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 20 21" fill="none" aria-hidden="true"><path fill="currentColor" d="M9.99902 0C15.5258 0.000170936 19.999 4.50643 19.999 10.0547C19.999 11.7656 19.5863 12.9976 18.7861 13.8203C17.9924 14.6362 16.9465 14.9138 15.9854 15.0078C15.05 15.0993 14.0097 15.0262 13.2549 15.0186C12.8524 15.0145 12.5177 15.0267 12.2441 15.0703C11.9682 15.1144 11.8143 15.1813 11.7305 15.2432C11.4745 15.4322 11.3353 15.7121 11.2656 16.1602C11.2303 16.3875 11.2168 16.6362 11.209 16.9131C11.2017 17.1715 11.1986 17.4893 11.1807 17.7705C11.1469 18.2975 11.0495 19.0865 10.4199 19.5908C9.7846 20.0996 8.88652 20.1057 7.85449 19.877C7.36399 19.7682 6.88652 19.6232 6.42578 19.4453C2.66989 17.9949 0.000187748 14.3414 0 10.0547C0 4.50643 4.47223 0.000171048 9.99902 0ZM9.99902 1.60547C5.36781 1.60564 1.60547 5.38391 1.60547 10.0547C1.60566 13.6582 3.84823 16.7296 7.00391 17.9482C7.39027 18.0974 7.79085 18.2184 8.20215 18.3096C9.1375 18.5169 9.384 18.3633 9.41602 18.3379C9.4524 18.3087 9.54558 18.1915 9.5791 17.668C9.5947 17.4239 9.59473 17.1786 9.60352 16.8672C9.61179 16.5742 9.62831 16.2435 9.67969 15.9131C9.78359 15.2455 10.0474 14.4906 10.7764 13.9521C11.1479 13.6778 11.5842 13.5493 11.9912 13.4844C12.4007 13.4191 12.8434 13.4088 13.2705 13.4131C14.1753 13.4222 15.0071 13.4905 15.8291 13.4102C16.6257 13.3322 17.2249 13.1235 17.6357 12.7012C18.0401 12.2855 18.3935 11.5261 18.3936 10.0547C18.3936 5.38391 14.6302 1.60564 9.99902 1.60547ZM5.11621 9.86719C5.86386 9.91468 6.45486 10.5348 6.45508 11.2939C6.45506 12.0838 5.81519 12.7245 5.02539 12.7246C4.28481 12.7246 3.67573 12.1617 3.60254 11.4404L3.59473 11.2939L3.60156 11.1533C3.66942 10.4596 4.23282 9.91186 4.93359 9.86719H5.11621ZM14.9814 7.19141C15.729 7.23889 16.3199 7.85919 16.3203 8.61816C16.3203 9.40801 15.6804 10.0487 14.8906 10.0488C14.1501 10.0487 13.5409 9.48586 13.4678 8.76465L13.46 8.61816L13.4668 8.47754C13.5348 7.78403 14.0983 7.23618 14.7988 7.19141H14.9814ZM6.4541 4.93457C7.20161 4.9822 7.79275 5.60231 7.79297 6.36133C7.79288 7.151 7.15291 7.7917 6.36328 7.79199C5.62274 7.79199 5.01369 7.22903 4.94043 6.50781L4.93262 6.36133L4.93945 6.2207C5.00731 5.52698 5.5707 4.97922 6.27148 4.93457H6.4541ZM11.3867 3.59668C12.1343 3.64419 12.7253 4.26436 12.7256 5.02344C12.7256 5.81326 12.0857 6.45393 11.2959 6.4541C10.5553 6.4541 9.94622 5.89123 9.87305 5.16992L9.86523 5.02344L9.87207 4.88281C9.93996 4.18912 10.5033 3.64133 11.2041 3.59668H11.3867Z"></path></svg><span>Made with Claude Design</span></a><button type="button" aria-label="Dismiss" onclick="this.parentElement.remove()"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button></div></body></html>
